@@ -172,7 +172,7 @@ impl AniInfo {
     /// when the chunk was absent.
     ///
     /// Decodes the raw bytes as Latin-1 and trims the trailing NUL
-    /// terminator / padding — see [`decode_info_latin1`] for the exact
+    /// terminator / padding — see `decode_info_latin1` for the exact
     /// charset rationale. The raw [`Self::title`] field stays available
     /// for callers that need byte-exact access or a different decoder.
     pub fn title_str(&self) -> Option<String> {
@@ -732,7 +732,7 @@ impl AniFile {
 ///   `AniHeader` payload.
 /// * `LIST 'fram'` must appear and contain exactly
 ///   `header.n_frames` `icon` chunks.
-/// * `nFrames` and `nSteps` are clamped to [`MAX_FRAMES_OR_STEPS`]
+/// * `nFrames` and `nSteps` are clamped to `MAX_FRAMES_OR_STEPS`
 ///   to bound allocator pressure on adversarial input.
 /// * Unknown chunks at the top level are tolerated (skipped) so
 ///   forward-compatible files don't fail; the spec doesn't fix the
@@ -884,7 +884,7 @@ pub fn read_ani_raw(input: &[u8]) -> Result<AniFile> {
 /// produce a file the reader would later reject. The output chunk order
 /// is the spec's canonical one — `anih`, then the optional `LIST 'INFO'`
 /// / `seq ` / `rate`, then `LIST 'fram'` — and odd-length payloads are
-/// RIFF-padded with one zero byte exactly as [`read_chunk`] expects.
+/// RIFF-padded with one zero byte exactly as `read_chunk` expects.
 ///
 /// The frame payload bytes ([`AniFile::frames`]) are written verbatim:
 /// this encoder does not look inside them, so a caller round-tripping a
@@ -896,13 +896,13 @@ pub fn read_ani_raw(input: &[u8]) -> Result<AniFile> {
 /// Validation (rejects rather than emit an unreadable file):
 ///
 /// * `header.n_frames` must equal `frames.len()` and be in
-///   `1..=`[`MAX_FRAMES_OR_STEPS`] — the `LIST 'fram'` carries exactly
+///   `1..=``MAX_FRAMES_OR_STEPS` — the `LIST 'fram'` carries exactly
 ///   `n_frames` `icon` chunks, and a mismatch would fail the reader's
 ///   frame-count cross-check.
-/// * `header.n_steps` must be `<=`[`MAX_FRAMES_OR_STEPS`].
+/// * `header.n_steps` must be `<=``MAX_FRAMES_OR_STEPS`.
 /// * `header.n_planes` ∈ `{0, 1}`; `i_width` / `i_height` ∈
 ///   `{0} ∪ 1..=256`; `i_bit_count` ∈ `{0, 1, 4, 8, 16, 24, 32}` —
-///   the exact ranges [`parse_anih`] enforces.
+///   the exact ranges `parse_anih` enforces.
 /// * Every frame payload is non-empty (a zero-length `icon` chunk
 ///   carries no resource).
 /// * When `sequence` is `Some`, its length must equal the resolved
