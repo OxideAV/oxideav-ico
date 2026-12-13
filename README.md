@@ -735,16 +735,15 @@ use oxideav_ico::{
 # let rgba_b = rgba_a.clone();
 
 let frames = vec![
-    AniWriteFrame { icon_type: IconType::Cur, images: vec![IcoImage::from_rgba8(32, 32, rgba_a)?] },
-    AniWriteFrame { icon_type: IconType::Cur, images: vec![IcoImage::from_rgba8(32, 32, rgba_b)?] },
+    AniWriteFrame::new(IconType::Cur, vec![IcoImage::from_rgba8(32, 32, rgba_a)?]),
+    AniWriteFrame::new(IconType::Cur, vec![IcoImage::from_rgba8(32, 32, rgba_b)?]),
 ];
-let opts = AniWriteOptions {
-    info: AniInfo { title: Some(b"Spinner\0".to_vec()), author: None },
-    sequence: Some(vec![0, 1, 0, 1]),   // play A,B,A,B
-    rates: Some(vec![6, 6, 6, 6]),      // 6 jiffies each
-    default_jiffies: 6,
-    ico: EncodeOptions::new().with_png_size_threshold(None), // all-DIB
-};
+let opts = AniWriteOptions::default()
+    .with_info(AniInfo::default().with_title(Some(b"Spinner\0".to_vec())))
+    .with_sequence(Some(vec![0, 1, 0, 1])) // play A,B,A,B
+    .with_rates(Some(vec![6; 4]))         // 6 jiffies each
+    .with_default_jiffies(6)
+    .with_ico(EncodeOptions::new().with_png_size_threshold(None));
 let bytes = write_ani(&frames, &opts)?;
 let anim = read_ani(&bytes)?;            // decodes back to an equivalent animation
 assert_eq!(anim.steps.len(), 4);
@@ -774,11 +773,9 @@ let frames = vec![
     (32, 32, rgba_a),
     (32, 32, rgba_b),
 ];
-let opts = AniRawWriteOptions {
-    default_jiffies: 6,
-    bit_depth: RawFrameBitDepth::Bgra32,   // or Rgb24
-    ..Default::default()
-};
+let opts = AniRawWriteOptions::default()
+    .with_default_jiffies(6)
+    .with_bit_depth(RawFrameBitDepth::Bgra32);
 let bytes = write_ani_raw_frames(&frames, &opts)?;
 let anim = read_ani(&bytes)?;
 assert_eq!(anim.frames.len(), 2);
