@@ -896,10 +896,10 @@ pub fn read_ani_raw(input: &[u8]) -> Result<AniFile> {
 /// Validation (rejects rather than emit an unreadable file):
 ///
 /// * `header.n_frames` must equal `frames.len()` and be in
-///   `1..=``MAX_FRAMES_OR_STEPS` — the `LIST 'fram'` carries exactly
+///   `1..=MAX_FRAMES_OR_STEPS` — the `LIST 'fram'` carries exactly
 ///   `n_frames` `icon` chunks, and a mismatch would fail the reader's
 ///   frame-count cross-check.
-/// * `header.n_steps` must be `<=``MAX_FRAMES_OR_STEPS`.
+/// * `header.n_steps` must be `<= MAX_FRAMES_OR_STEPS`.
 /// * `header.n_planes` ∈ `{0, 1}`; `i_width` / `i_height` ∈
 ///   `{0} ∪ 1..=256`; `i_bit_count` ∈ `{0, 1, 4, 8, 16, 24, 32}` —
 ///   the exact ranges `parse_anih` enforces.
