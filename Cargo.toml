@@ -20,7 +20,7 @@ exclude = ["/tests", "/fuzz"]
 # `default-features = false` and get the whole image-crate contract
 # (`probe` / `info` / `decode*` / `encode*`, `IcoImage`) without the
 # framework dependency tree.
-oxideav-core = { version = "0.1", optional = true }
+oxideav-core = { version = "0.3", optional = true }
 # The sub-image codecs are plain (non-optional) dependencies in their own
 # standalone layer (`default-features = false`): a DIB payload decodes
 # through `oxideav_bmp::decode_dib_with`, an embedded PNG through
